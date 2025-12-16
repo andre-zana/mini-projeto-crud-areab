@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Gerenciador de Tarefas</h1>
+
+      <div class="form-container">
+        <h2 id="form-title">Nova Tarefa</h2>
+        <form id="task-form">
+          <input type="hidden" id="task-id" />
+
+          <div class="form-group">
+            <label for="title">Título</label>
+            <input type="text" id="title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Descrição</label>
+            <textarea id="description" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Em Progresso">Em Progresso</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Concluido">Concluído</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="horario">Horário para Início</label>
+            <input type="time" id="horario" required />
+          </div>
+
+          <div class="form-group">
+            <label for="dia">Data para Início</label>
+            <input type="date" id="dia" required />
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" id="submit-btn">Adicionar Tarefa</button>
+            <button type="button" id="cancel-btn" style="display: none">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tasks-container">
+        <h2>Lista de Tarefas</h2>
+        <div id="tasks-list"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
