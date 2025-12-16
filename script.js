@@ -3,6 +3,7 @@ const API_URL = 'http://localhost:8080/tasks';
 const taskForm = document.getElementById('task-form');
 const tasksList = document.getElementById('tasks-list');
 const submitBtn = document.getElementById('submit-btn');
+const cleanBtn = document.getElementById('clean-btn');
 const cancelBtn = document.getElementById('cancel-btn');
 const formTitle = document.getElementById('form-title');
 
@@ -32,10 +33,13 @@ async function loadTasks() {
 function createTaskElement(task) {
     const div = document.createElement('div');
     div.className = 'task-item';
-
+    
+    let statusText = task.status || 'Pendente';
     let statusClass = 'status-pendente';
+
     if (task.status === 'Concluido') {
         statusClass = 'status-concluido';
+        statusText = 'Concluído';
     } else if (task.status === 'Em Progresso') {
         statusClass = 'status-em-progresso';
     }
@@ -43,11 +47,11 @@ function createTaskElement(task) {
     div.innerHTML = `
         <div class="task-header">
             <span class="task-title">${task.title}</span>
-            <span class="task-status ${statusClass}">${task.status === 'Concluido' ? 'Concluído' : task.status}</span>
+            <span class="task-status ${statusClass}">${task.status}</span>
         </div>
-        <p class="task-description">${task.description || 'Sem descrição'}</p>
-        <p class="task-horario">Horário: ${task.horario || 'Não definido'}</p>
+        <p class="task-description">${task.description || 'Sem descrição'}</p>        
         <p class="task-dia">Data: ${task.dia || 'Não definido'}</p>
+        <p class="task-horario">Horário: ${task.horario || 'Não definido'}</p>
         <div class="task-actions">
             <button class="btn-edit" onclick="editTask(${task.id})">Editar</button>
             <button class="btn-delete" onclick="deleteTask(${task.id})">Excluir</button>
@@ -70,7 +74,7 @@ taskForm.addEventListener('submit', async (e) => {
         return;
     }
 
-    const taskData = { title, description, status, horario, dia};
+    const taskData = { title, description, status, horario, dia };
 
     try {
         if (editingTaskId) {
@@ -102,13 +106,13 @@ function validateForm(title, description, status, horario, dia) {
 
     const titleInput = document.getElementById('title');
     const descriptionInput = document.getElementById('description');
-    const statusInput = document.getElementById('status');
+    // const statusInput = document.getElementById('status');
     const horarioInput = document.getElementById('horario');
     const diaInput = document.getElementById('dia');
 
     titleInput.classList.remove('error');
     descriptionInput.classList.remove('error');
-    statusInput.classList.remove('error');
+    // statusInput.classList.remove('error');
     horarioInput.classList.remove('error');
     diaInput.classList.remove('error');
 
@@ -117,15 +121,15 @@ function validateForm(title, description, status, horario, dia) {
         isValid = false;
     }
 
-    if (!description) {
-        descriptionInput.classList.add('error');
-        isValid = false;
-    }
+    // if (!description) {
+    //     descriptionInput.classList.add('error');
+    //     isValid = false;
+    // }
 
-    if (!status) {
-        statusInput.classList.add('error');
-        isValid = false;
-    }
+    // if (!status) {
+    //     statusInput.classList.add('error');
+    //     isValid = false;
+    // }
 
     if (!horario) {
         horarioInput.classList.add('error');
@@ -184,6 +188,10 @@ async function deleteTask(id) {
         alert('Erro ao deletar tarefa.');
     }
 }
+
+cleanBtn.addEventListener('click', () => {
+    taskForm.reset();
+});
 
 cancelBtn.addEventListener('click', resetForm);
 

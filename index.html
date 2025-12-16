@@ -16,18 +16,19 @@
           <input type="hidden" id="task-id" />
 
           <div class="form-group">
-            <label for="title">Título</label>
+            <label for="title">Título *</label>
             <input type="text" id="title" required />
           </div>
 
           <div class="form-group">
             <label for="description">Descrição</label>
-            <textarea id="description" rows="3" required></textarea>
+            <textarea id="description" rows="3"></textarea>
           </div>
 
           <div class="form-group">
             <label for="status">Status</label>
             <select id="status">
+              <option value=""></option>
               <option value="Em Progresso">Em Progresso</option>
               <option value="Pendente">Pendente</option>
               <option value="Concluido">Concluído</option>
@@ -35,20 +36,19 @@
           </div>
 
           <div class="form-group">
-            <label for="horario">Horário para Início</label>
-            <input type="time" id="horario" required />
-          </div>
-
-          <div class="form-group">
-            <label for="dia">Data para Início</label>
+            <label for="dia">Data para Início *</label>
             <input type="date" id="dia" required />
           </div>
 
+          <div class="form-group">
+            <label for="horario">Horário para Início *</label>
+            <input type="time" id="horario" required />
+          </div>          
+
           <div class="form-buttons">
             <button type="submit" id="submit-btn">Adicionar Tarefa</button>
-            <button type="button" id="cancel-btn" style="display: none">
-              Cancelar
-            </button>
+            <button type="button" id="clean-btn">Limpar</button>
+            <button type="button" id="cancel-btn" style="display: none">Cancelar</button>
           </div>
         </form>
       </div>
