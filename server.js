@@ -54,8 +54,8 @@ const server = http.createServer((req, res) => {
                 title: data.title,
                 description: data.description || '',
                 status: data.status || 'Pendente',
-                horario: data.horario || '',
-                dia: data.dia || ''
+                dia: data.dia || '',
+                horario: data.horario || ''                
             };
 
             tasks.push(newTask);
@@ -90,9 +90,9 @@ const server = http.createServer((req, res) => {
                 id: id,
                 title: data.title,
                 description: data.description || '',
-                status: data.status,
-                horario: data.horario || '',
-                dia: data.dia || ''
+                status: data.status,                
+                dia: data.dia || '',
+                horario: data.horario || ''
             };
 
             saveTasks(tasks);

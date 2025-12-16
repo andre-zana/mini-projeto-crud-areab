@@ -47,10 +47,10 @@ function createTaskElement(task) {
     div.innerHTML = `
         <div class="task-header">
             <span class="task-title">${task.title}</span>
-            <span class="task-status ${statusClass}">${task.status}</span>
+            <span class="task-status ${statusClass}">${statusText}</span>
         </div>
         <p class="task-description">${task.description || 'Sem descrição'}</p>        
-        <p class="task-dia">Data: ${task.dia || 'Não definido'}</p>
+        <p class="task-dia">Data: ${task.dia ? task.dia.split('-').reverse().join('/') : 'Não definido'}</p>
         <p class="task-horario">Horário: ${task.horario || 'Não definido'}</p>
         <div class="task-actions">
             <button class="btn-edit" onclick="editTask(${task.id})">Editar</button>
@@ -164,6 +164,7 @@ async function editTask(id) {
             editingTaskId = id;
             formTitle.textContent = 'Editar Tarefa';
             submitBtn.textContent = 'Atualizar Tarefa';
+            cleanBtn.style.display = 'none';
             cancelBtn.style.display = 'block';
 
             window.scrollTo(0, 0);
@@ -200,11 +201,12 @@ function resetForm() {
     editingTaskId = null;
     formTitle.textContent = 'Nova Tarefa';
     submitBtn.textContent = 'Adicionar Tarefa';
+    cleanBtn.style.display = 'block';
     cancelBtn.style.display = 'none';
 
     document.getElementById('title').classList.remove('error');
     document.getElementById('description').classList.remove('error');
-    document.getElementById('status').classList.remove('error');
+    // document.getElementById('status').classList.remove('error');
     document.getElementById('horario').classList.remove('error');
     document.getElementById('dia').classList.remove('error');
 }
